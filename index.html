@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDIA PLAY</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1117;color:white;font-family:Arial,sans-serif}
+header{background:#191d27;padding:17px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:bold;color:#35a7ff}
+.search{padding:10px;border-radius:22px;border:1px solid #555;background:#252a35;color:white;width:45%}
+nav{display:flex;gap:22px;padding:17px;overflow:auto;background:#191d27}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+h2{padding:20px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:15px}
+.video{background:#1b202b;border-radius:12px;overflow:hidden}
+.video video{width:100%;height:160px;background:#080808;object-fit:cover}
+.video h3{padding:10px;font-size:16px}
+.video p{padding:0 10px 14px;color:#aaa;font-size:13px}
+.upload{margin:15px;padding:13px 20px;border:0;border-radius:8px;background:#168cff;color:white;font-weight:bold}
+#upload{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">▶ INDIA PLAY</div>
+<input class="search" id="search" placeholder="Search videos...">
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#videos">Trending</a>
+<a href="#videos">Subscriptions</a>
+<a href="#upload">Create</a>
+</nav>
+
+<h2>Welcome to INDIA PLAY</h2>
+<p style="padding:0 20px;color:#aaa">
+Watch and share your favourite videos.
+</p>
+
+<button class="upload" onclick="document.getElementById('upload').click()">
++ Upload Video
+</button>
+
+<input type="file" id="upload" accept="video/*">
+
+<h2>Explore Videos</h2>
+<div class="videos" id="videos">
+<div class="video">
+<video controls preload="none"></video>
+<h3>Welcome to India Play</h3>
+<p>Your video platform starts here</p>
+</div>
+</div>
+
+<script>
+const upload=document.getElementById('upload');
+const videos=document.getElementById('videos');
+
+upload.addEventListener('change',function(){
+const file=this.files[0];
+if(!file)return;
+if(!file.type.startsWith('video/')){
+alert('Please select a video');
+return;
+}
+const url=URL.createObjectURL(file);
+const card=document.createElement('div');
+card.className='video';
+const player=document.createElement('video');
+player.src=url;
+player.controls=true;
+const heading=document.createElement('h3');
+heading.textContent=file.name;
+const info=document.createElement('p');
+info.textContent='Uploaded on this device';
+card.append(player,heading,info);
+videos.prepend(card);
+});
+
+document.getElementById('search').addEventListener('input',function(){
+const q=this.value.toLowerCase();
+document.querySelectorAll('.video').forEach(v=>{
+v.style.display=v.innerText.toLowerCase().includes(q)?'block':'none';
+});
+});
+</script>
+</body>
+</html>
